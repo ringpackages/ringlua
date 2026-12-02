@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · RingLua</title>
+<meta name="description" content="Run Lua 5.5 code from Ring, pass data both ways and call Lua functions.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">L</span>RingLua<small>Lua 5.5 for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html" class="cur">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-luastate.html">LuaState</a>
+<a href="api-functions.html">Functions and LuaMultiState</a>
+</nav>
+<main>
+<article>
+
+<h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>RingLua embeds the Lua 5.5 scripting engine in Ring programs. Use it to run Lua code and files, pass data between Ring and Lua, call Lua functions with arguments, and use the Lua standard library from Ring.</p>
+<p>The package has two layers:</p>
+<ol><li><strong>C Extension</strong> (<code>ring/extensions/ringlua</code>): <code>lua.cf</code> is processed by the Ring code generator to produce <code>ring_lua.c</code>, which wraps the Lua C API. The Lua 5.5 source code is bundled in the <code>lua55</code> folder and compiled with the extension, so there are no external dependencies.</li><li><strong>Ring Library</strong> (<code>ring/libraries/lualib</code>): the <code>LuaState</code> and <code>LuaMultiState</code> classes and the quick functions.</li></ol>
+<h2 id="features">Features<a class="anchor" href="#features">#</a></h2>
+<ul><li>Lua 5.5 bundled and compiled into the extension</li><li>Run Lua strings and files (<code>doString()</code>, <code>doFile()</code>)</li><li>Pass strings, numbers, booleans and lists between Ring and Lua</li><li>Nested Ring lists become nested Lua tables and back</li><li>Whole Ring numbers are passed as Lua integers (Lua prints <code>30</code>, not <code>30.0</code>)</li><li>Call Lua functions with arguments and get all the return values</li><li>Errors raised as Ring errors, or returned as strings by the <code>Safe</code> methods</li><li>Capture the output of Lua <code>print()</code> with <code>eval()</code></li><li>Read and write fields of Lua tables</li><li>Control the Lua garbage collector</li><li>Run several isolated Lua states with <code>LuaMultiState</code></li><li>Direct access to the Lua stack and the Lua C API for advanced usage</li></ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<ul><li><a href="getting-started.html">Getting started</a>: install, the first program and how to build the extension.</li><li><a href="samples.html">Samples</a>: the 19 programs of the package.</li><li>API reference: <a href="api-luastate.html">LuaState</a>, <a href="api-functions.html">Functions and LuaMultiState</a>.</li></ul>
+<h2 id="license">License<a class="anchor" href="#license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer class="site">RingLua - Lua 5.5 for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,1135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>RingLua documentation</title>
+<base href="../"><link rel="stylesheet" href="assets/style.css"><style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+:root { --side: 0px; }
+html { scroll-padding-top: 0; font-size: 15px; }
+body { background: #fff; color: #1e2030; font-size: 15px; line-height: 1.55; }
+main { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+article { max-width: none !important; }
+.part { break-before: page; }
+.part h1 { break-after: avoid; }
+@page cover { size: A4; margin: 0; }
+.cover { page: cover; width: 210mm; height: 296.5mm; overflow: hidden; margin: 0; padding: 0; background: #0f0a30; }
+.cover svg { display: block; width: 210mm; height: 296.5mm; }
+.doc-contents { break-before: page; }
+.doc-contents h2 { margin-top: 18px; font-size: 18px; border: 0; }
+.doc-contents ol { margin: 4px 0 0 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
+.doc-contents li { break-inside: avoid; }
+.anchor, .copy, .copy-btn, button { display: none !important; }
+pre { white-space: pre-wrap !important; word-break: break-word; font-size: 11.5px !important; max-height: none !important; overflow: visible !important; }
+pre code { white-space: pre-wrap !important; }
+.tablewrap { overflow: visible !important; border: 1px solid #d9dcea; }
+table { width: 100% !important; max-width: 100% !important; table-layout: auto; font-size: 12.5px; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th, td { word-break: normal; overflow-wrap: break-word; min-width: 0; }
+td:first-child, th:first-child { hyphens: none; }
+td code, th code, td pre { white-space: pre-wrap !important; word-break: normal; overflow-wrap: break-word; }
+.gallery { display: block !important; margin: 10px 0 !important; }
+.item { display: block !important; break-inside: auto; margin: 0 0 16px; box-shadow: none !important; overflow: visible !important; }
+.item .pic { display: block !important; text-align: center; min-height: 0 !important; padding: 12px !important; }
+.item .pic img { max-height: 170px !important; width: auto; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
+.item .info { padding: 10px 14px 12px; }
+.item details { display: block; margin-top: 8px; }
+.item details summary { display: none; }
+.item .pic, .item .info h3, .item .info p, .item .run { break-inside: avoid; break-after: avoid; }
+img { max-width: 100%; break-inside: avoid; }
+figure, .shot { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+.callout { break-inside: avoid; }
+/* the closing Next / Where to go next section is small, so that it stays on the page of the text before it */
+article h2[id$='-next'], article h2[id$='-where-to-go-next'] { font-size: 1.15rem; margin: 22px 0 6px; padding-top: 0; }
+article h2[id$='-next']::before, article h2[id$='-where-to-go-next']::before { margin-bottom: 10px; }
+.code.keep { break-inside: avoid; }
+.code .bar { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.stattable th { font-size: 8.5px !important; letter-spacing: 0 !important; word-break: normal !important; overflow-wrap: normal !important; text-align: center; }
+.stattable td { font-size: 17px; text-align: center; }
+/* nothing may be wider than the page: one wide element makes the browser shrink every page of the PDF */
+pre, pre code, #p-api td code, #p-api td { overflow-wrap: anywhere !important; word-break: break-word; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+.apipart h1 { font-size: 22px; }
+.doc-contents li, .doc-contents a { overflow-wrap: anywhere; }
+#p-api td:last-child code { white-space: pre-wrap; }
+.apipart table { font-size: 10px; }
+.apipart table.api td:first-child, .apipart table.api th:first-child { width: 38mm; min-width: 38mm; }
+.apipart td code, .apipart th code, .apipart p code, .apipart summary code { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.apipart td code { color: #2a2160; }
+.apipart tr, .apipart td, .apipart th { background: none !important; }
+.apipart .tablewrap { border: 0 !important; border-top: 1px solid #d9dcea !important; border-radius: 0 !important; box-shadow: none !important; }
+.apipart .chips { font-size: 9.5px; line-height: 1.35; }
+.apipart details.cls { margin: 0 0 6px; }
+.apipart details.cls > summary { font-size: 13px; font-weight: 700; margin: 12px 0 2px; border-top: 1px solid #d9dcea; padding-top: 6px; break-after: avoid; list-style: none; }
+.apipart h4 { margin: 8px 0 3px; font-size: 11px; break-after: avoid; }
+.apipart p { margin: 2px 0; font-size: 10.5px; }
+.cardtable td.cardname { width: 32%; font-weight: 600; }
+.cards { display: block !important; }
+.cards .card { display: block !important; margin: 2px 0; padding: 2px 0; box-shadow: none !important; border: 0 !important; background: none !important; }
+.hero .btns { display: none; }
+.pager, footer.site { display: none !important; }
+.plaincover { height: 296.5mm; box-sizing: border-box; padding: 90mm 24mm 0; color: #fff; background: linear-gradient(160deg,#0f0a30,#271a72 55%,#4a31b8); }
+.plaincover h1 { font-size: 46px; margin: 0 0 8px; color: #fff; border: 0; }
+.plaincover p { font-size: 20px; margin: 0 0 24px; color: #cfd3ff; }
+.plaincover small { font-size: 13px; color: #aab; }
+</style></head><body>
+<section class="cover"><div class="plaincover"><h1>RingLua</h1><p>Lua 5.5 for Ring</p><small>Embed the Lua 5.5 scripting engine in Ring programs: run Lua code and files, pass data between Ring and Lua and call Lua functions</small></div></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-samples">Samples</a></li></ol><h2>API reference</h2><ol><li><a href="#p-api-luastate">LuaState</a></li><li><a href="#p-api-functions">Functions and LuaMultiState</a></li></ol></section>
+<main><section class="part" id="p-index"><article>
+
+<h2 id="p-index-introduction">Introduction<a class="anchor" href="#p-index-introduction">#</a></h2>
+<p>RingLua embeds the Lua 5.5 scripting engine in Ring programs. Use it to run Lua code and files, pass data between Ring and Lua, call Lua functions with arguments, and use the Lua standard library from Ring.</p>
+<p>The package has two layers:</p>
+<ol><li><strong>C Extension</strong> (<code>ring/extensions/ringlua</code>): <code>lua.cf</code> is processed by the Ring code generator to produce <code>ring_lua.c</code>, which wraps the Lua C API. The Lua 5.5 source code is bundled in the <code>lua55</code> folder and compiled with the extension, so there are no external dependencies.</li><li><strong>Ring Library</strong> (<code>ring/libraries/lualib</code>): the <code>LuaState</code> and <code>LuaMultiState</code> classes and the quick functions.</li></ol>
+<h2 id="p-index-features">Features<a class="anchor" href="#p-index-features">#</a></h2>
+<ul><li>Lua 5.5 bundled and compiled into the extension</li><li>Run Lua strings and files (<code>doString()</code>, <code>doFile()</code>)</li><li>Pass strings, numbers, booleans and lists between Ring and Lua</li><li>Nested Ring lists become nested Lua tables and back</li><li>Whole Ring numbers are passed as Lua integers (Lua prints <code>30</code>, not <code>30.0</code>)</li><li>Call Lua functions with arguments and get all the return values</li><li>Errors raised as Ring errors, or returned as strings by the <code>Safe</code> methods</li><li>Capture the output of Lua <code>print()</code> with <code>eval()</code></li><li>Read and write fields of Lua tables</li><li>Control the Lua garbage collector</li><li>Run several isolated Lua states with <code>LuaMultiState</code></li><li>Direct access to the Lua stack and the Lua C API for advanced usage</li></ul>
+<h2 id="p-index-where-to-go-next">Where to go next<a class="anchor" href="#p-index-where-to-go-next">#</a></h2>
+<ul><li><a href="#p-getting-started">Getting started</a>: install, the first program and how to build the extension.</li><li><a href="#p-samples">Samples</a>: the 19 programs of the package.</li><li>API reference: <a href="#p-api-luastate">LuaState</a>, <a href="#p-api-functions">Functions and LuaMultiState</a>.</li></ul>
+<h2 id="p-index-license">License<a class="anchor" href="#p-index-license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="#p-getting-started"><small>Next</small>Getting started</a></div>
+<footer class="site">RingLua - Lua 5.5 for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-getting-started"><article>
+<h1>Getting started</h1><p class="lead">Install the package, see it run and write the first program.</p>
+<h2 id="p-getting-started-install">Install<a class="anchor" href="#p-getting-started-install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install ringlua from ringpackages</code></pre></div>
+<h2 id="p-getting-started-screen-shot">Screen shot<a class="anchor" href="#p-getting-started-screen-shot">#</a></h2>
+<figure class="shot"><img src="img/ringlua_shot1.png" alt="Screen Shot 1"><figcaption>Screen Shot 1</figcaption></figure>
+<h2 id="p-getting-started-quick-start">Quick start<a class="anchor" href="#p-getting-started-quick-start">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+<span class="c"># Execute Lua code</span>
+oLua.<span class="f">doString</span>(<span class="s">'print("Hello from Lua!")'</span>)
+
+<span class="c"># Pass data from Ring to Lua</span>
+oLua.<span class="f">setString</span>(<span class="s">"name"</span>, <span class="s">"Ring"</span>)
+oLua.<span class="f">setNumber</span>(<span class="s">"version"</span>, <span class="n">1.28</span>)
+
+<span class="c"># Get data from Lua</span>
+oLua.<span class="f">doString</span>(<span class="s">'result = name .. " v" .. version'</span>)
+? oLua.<span class="f">getString</span>(<span class="s">"result"</span>)            <span class="c"># Output: Ring v1.28</span>
+
+<span class="c"># Call Lua functions</span>
+oLua.<span class="f">doString</span>(<span class="s">'function add(a, b) return a + b end'</span>)
+aResult = oLua.<span class="f">callFunction</span>(<span class="s">"add"</span>, [<span class="n">10</span>, <span class="n">20</span>])
+? aResult[<span class="n">1</span>]                           <span class="c"># Output: 30</span>
+
+<span class="c"># Exchange tables and lists</span>
+oLua.<span class="f">setTable</span>(<span class="s">"colors"</span>, [<span class="s">"Red"</span>, <span class="s">"Green"</span>, <span class="s">"Blue"</span>])
+oLua.<span class="f">doString</span>(<span class="s">'table.insert(colors, "Yellow")'</span>)
+? oLua.<span class="f">getTable</span>(<span class="s">"colors"</span>)
+
+oLua.<span class="f">close</span>()</code></pre></div>
+<h2 id="p-getting-started-quick-functions">Quick functions<a class="anchor" href="#p-getting-started-quick-functions">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+luaRun(<span class="s">'print("Hello from Lua!")'</span>)
+luaRunFile(<span class="s">"script.lua"</span>)
+? luaEval(<span class="s">'for i = 1, 3 do print(i) end'</span>)</code></pre></div>
+<h2 id="p-getting-started-building-the-extension">Building the Extension<a class="anchor" href="#p-getting-started-building-the-extension">#</a></h2>
+<p>The package includes <code>ring_lua.dll</code> for Windows. To build the extension (on Linux and macOS, or after changing <code>lua.cf</code>), go to <code>ring/extensions/ringlua</code> and run:</p>
+<div class="tablewrap"><table><thead><tr><th>Platform</th><th>Commands</th></tr></thead><tbody><tr><td>Windows (32-bit)</td><td><code>gencode.bat</code> then <code>buildvc.bat</code></td></tr><tr><td>Windows (64-bit)</td><td><code>gencode.bat</code> then <code>buildvc_x64.bat</code></td></tr><tr><td>Linux</td><td><code>./gencode.sh</code> then <code>./buildgcc.sh</code></td></tr><tr><td>macOS</td><td><code>./gencode.sh</code> then <code>./buildclang.sh</code></td></tr></tbody></table></div>
+<p>The Windows build writes <code>ring/bin/ring_lua.dll</code>; the Linux and macOS builds write <code>libring_lua.so</code> and <code>libring_lua.dylib</code> to <code>ring/lib</code>.</p>
+<p>To distribute a program using <code>ring2exe</code>, add the <code>-lua</code> option to copy the extension library.</p>
+<div class="pager"><a href="#p-index"><small>Previous</small>Overview</a><a class="next" href="#p-samples"><small>Next</small>Samples</a></div>
+<footer class="site">RingLua - Lua 5.5 for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-samples"><article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>samples/UsingLuaLib</code>. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub. Run a sample with <code>ring test01_execute_code.ring</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#p-samples-test01executecodering"><code>test01_execute_code.ring</code></a></td><td>Run Lua code</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test01_execute_code.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test02ringtoluaring"><code>test02_ring_to_lua.ring</code></a></td><td>Pass variables from Ring to Lua</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test02_ring_to_lua.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test03luatoringring"><code>test03_lua_to_ring.ring</code></a></td><td>Get variables from Lua</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test03_lua_to_ring.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test04callfunctionsring"><code>test04_call_functions.ring</code></a></td><td>Call Lua functions with arguments and multiple results</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test04_call_functions.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test05tableslistsring"><code>test05_tables_lists.ring</code></a></td><td>Exchange lists and tables</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test05_tables_lists.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test06errorhandlingring"><code>test06_error_handling.ring</code></a></td><td>Safe methods and catching Lua errors</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test06_error_handling.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test07evalcapturering"><code>test07_eval_capture.ring</code></a></td><td>Capture the output of <code>print()</code></td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test07_eval_capture.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test08tablefieldsring"><code>test08_table_fields.ring</code></a></td><td>Read and write table fields</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test08_table_fields.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test09garbagecollectionring"><code>test09_garbage_collection.ring</code></a></td><td>Garbage collector and Lua version</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test09_garbage_collection.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test10multiplestatesring"><code>test10_multiple_states.ring</code></a></td><td>Isolated Lua states</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test10_multiple_states.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test11closuresring"><code>test11_closures.ring</code></a></td><td>Fibonacci generator using a Lua closure</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test11_closures.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test12stringprocessingring"><code>test12_string_processing.ring</code></a></td><td>Lua string library</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test12_string_processing.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test13mathring"><code>test13_math.ring</code></a></td><td>Lua math library</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test13_math.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test14nestedtablesring"><code>test14_nested_tables.ring</code></a></td><td>Nested lists and tables</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test14_nested_tables.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test15luafilering"><code>test15_lua_file.ring</code></a></td><td>Run and load Lua files</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test15_lua_file.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test16stackoperationsring"><code>test16_stack_operations.ring</code></a></td><td>Push, inspect and pop stack values</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test16_stack_operations.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test17quickfunctionsring"><code>test17_quick_functions.ring</code></a></td><td><code>luaRun()</code> and <code>luaEval()</code></td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test17_quick_functions.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test18dataprocessingring"><code>test18_data_processing.ring</code></a></td><td>CSV parsing, report building and pattern matching</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test18_data_processing.ring">GitHub</a></td></tr><tr><td><a href="#p-samples-test19gamescriptingring"><code>test19_game_scripting.ring</code></a></td><td>Game entities, combat and inventory scripted in Lua</td><td><a href="https://github.com/ringpackages/ringlua/blob/main/samples/UsingLuaLib/test19_game_scripting.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="p-samples-source-code">Source code<a class="anchor" href="#p-samples-source-code">#</a></h2>
+<h3 id="p-samples-test01executecodering">test01_execute_code.ring<a class="anchor" href="#p-samples-test01executecodering">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test01_execute_code.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test01_execute_code.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 1 - Execute Lua code
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 1: Execute Lua code</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 1: Execute Lua code..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+oLua.<span class="f">doString</span>('
+	print(<span class="s">"Hello from Lua 5.5!"</span>)
+	print(<span class="s">"Lua version: "</span> .. _VERSION)
+')
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test02ringtoluaring">test02_ring_to_lua.ring<a class="anchor" href="#p-samples-test02ringtoluaring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test02_ring_to_lua.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test02_ring_to_lua.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 2 - Pass variables from Ring to Lua
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 2: Pass variables from Ring to Lua</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 2: Pass variables from Ring to Lua..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+oLua.<span class="f">setString</span>(<span class="s">"name"</span>, <span class="s">"Ring Programming Language"</span>)
+oLua.<span class="f">setNumber</span>(<span class="s">"year"</span>, <span class="n">2016</span>)
+oLua.<span class="f">setBoolean</span>(<span class="s">"isAwesome"</span>, <span class="k">True</span>)
+oLua.<span class="f">setValue</span>(<span class="s">"tags"</span>, [<span class="s">"fast"</span>, <span class="s">"small"</span>, <span class="s">"flexible"</span>])
+
+oLua.<span class="f">doString</span>('
+	print(<span class="s">"Language: "</span> .. name)
+	print(<span class="s">"Year: "</span> .. year)
+	<span class="k">if</span> isAwesome then
+		print(name .. <span class="s">" is awesome!"</span>)
+	<span class="k">end</span>
+	print(<span class="s">"Tags: "</span> .. table.<span class="f">concat</span>(tags, <span class="s">", "</span>))
+')
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test03luatoringring">test03_lua_to_ring.ring<a class="anchor" href="#p-samples-test03luatoringring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test03_lua_to_ring.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test03_lua_to_ring.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 3 - Get variables from Lua
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 3: Get variables from Lua</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 3: Get variables from Lua..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+oLua.<span class="f">doString</span>('
+	greeting = <span class="s">"Hello from Lua!"</span>
+	pi_value = <span class="n">3.14159265358979</span>
+	count = <span class="n">42</span>
+	flag = <span class="k">true</span>
+')
+
+? <span class="s">"greeting = "</span> + oLua.<span class="f">getString</span>(<span class="s">"greeting"</span>)
+? <span class="s">"pi_value = "</span> + oLua.<span class="f">getNumber</span>(<span class="s">"pi_value"</span>)
+? <span class="s">"count    = "</span> + oLua.<span class="f">getNumber</span>(<span class="s">"count"</span>)
+? <span class="s">"flag     = "</span> + oLua.<span class="f">getBoolean</span>(<span class="s">"flag"</span>)
+? <span class="s">"type of greeting: "</span> + oLua.<span class="f">getType</span>(<span class="s">"greeting"</span>)
+? <span class="s">"type of pi_value: "</span> + oLua.<span class="f">getType</span>(<span class="s">"pi_value"</span>)
+? <span class="s">"getValue(count) : "</span> + oLua.<span class="f">getValue</span>(<span class="s">"count"</span>)
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test04callfunctionsring">test04_call_functions.ring<a class="anchor" href="#p-samples-test04callfunctionsring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test04_call_functions.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test04_call_functions.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 4 - Call Lua functions
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 4: Call Lua functions</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 4: Call Lua functions..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+oLua.<span class="f">doString</span>('
+	<span class="k">function</span> <span class="f">add</span>(a, b)
+		<span class="k">return</span> a + b
+	<span class="k">end</span>
+
+	<span class="k">function</span> <span class="f">greet</span>(name, age)
+		<span class="k">return</span> <span class="s">"Hello, "</span> .. name .. <span class="s">"! You are "</span> .. age .. <span class="s">" years old."</span>
+	<span class="k">end</span>
+
+	<span class="k">function</span> <span class="f">multiReturn</span>(x)
+		<span class="k">return</span> x * <span class="n">2</span>, x * <span class="n">3</span>, x * <span class="n">4</span>
+	<span class="k">end</span>
+
+	<span class="k">function</span> <span class="f">factorial</span>(n)
+		<span class="k">if</span> n &lt;= <span class="n">1</span> then <span class="k">return</span> <span class="n">1</span> <span class="k">end</span>
+		<span class="k">return</span> n * factorial(n - <span class="n">1</span>)
+	<span class="k">end</span>
+')
+
+aResult = oLua.<span class="f">callFunction</span>(<span class="s">"add"</span>, [<span class="n">10</span>, <span class="n">20</span>])
+? <span class="s">"add(10, 20) = "</span> + aResult[<span class="n">1</span>]
+
+aResult = oLua.<span class="f">callFunction</span>(<span class="s">"greet"</span>, [<span class="s">"User 1"</span>, <span class="n">30</span>])
+? <span class="s">"greet() = "</span> + aResult[<span class="n">1</span>]
+
+aResult = oLua.<span class="f">callFunction</span>(<span class="s">"multiReturn"</span>, [<span class="n">5</span>])
+? <span class="s">"multiReturn(5) = "</span> + aResult[<span class="n">1</span>] + <span class="s">", "</span> + aResult[<span class="n">2</span>] + <span class="s">", "</span> + aResult[<span class="n">3</span>]
+
+aResult = oLua.<span class="f">callFunction</span>(<span class="s">"factorial"</span>, [<span class="n">10</span>])
+? <span class="s">"factorial(10) = "</span> + aResult[<span class="n">1</span>]
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test05tableslistsring">test05_tables_lists.ring<a class="anchor" href="#p-samples-test05tableslistsring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test05_tables_lists.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test05_tables_lists.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 5 - Exchange tables and lists
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 5: Exchange tables and lists</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 5: Exchange tables and lists..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+<span class="c"># Send a Ring list to Lua as a sequence table</span>
+aColors = [<span class="s">"Red"</span>, <span class="s">"Green"</span>, <span class="s">"Blue"</span>, <span class="s">"Yellow"</span>]
+oLua.<span class="f">setTable</span>(<span class="s">"colors"</span>, aColors)
+
+oLua.<span class="f">doString</span>('
+	print(<span class="s">"Colors from Ring:"</span>)
+	<span class="k">for</span> i, color <span class="k">in</span> ipairs(colors) do
+		print(<span class="s">"  "</span> .. i .. <span class="s">". "</span> .. color)
+	<span class="k">end</span>
+')
+
+<span class="c"># Send [key, value] pairs</span>
+aConfig = [
+	[<span class="s">"host"</span>, <span class="s">"localhost"</span>],
+	[<span class="s">"port"</span>, <span class="n">8080</span>],
+	[<span class="s">"debug"</span>, <span class="s">"true"</span>]
+]
+oLua.<span class="f">setTable</span>(<span class="s">"config"</span>, aConfig)
+
+oLua.<span class="f">doString</span>('
+	print(<span class="s">"Config from Ring:"</span>)
+	print(<span class="s">"  host  = "</span> .. config.host)
+	print(<span class="s">"  port  = "</span> .. config.port)
+	print(<span class="s">"  debug = "</span> .. config.debug)
+')
+
+<span class="c"># Get a Lua table back as a Ring list of [key, value] pairs</span>
+oLua.<span class="f">doString</span>('
+	person = {
+		name = <span class="s">"Sample User"</span>,
+		age = <span class="n">30</span>,
+		city = <span class="s">"City A"</span>
+	}
+')
+
+aPerson = oLua.<span class="f">getTable</span>(<span class="s">"person"</span>)
+? <span class="s">"Person table from Lua:"</span>
+nCount = len(aPerson)
+<span class="k">for</span> nItem = <span class="n">1</span> <span class="k">to</span> nCount
+	? <span class="s">"  "</span> + aPerson[nItem][<span class="n">1</span>] + <span class="s">" = "</span> + aPerson[nItem][<span class="n">2</span>]
+<span class="k">next</span>
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test06errorhandlingring">test06_error_handling.ring<a class="anchor" href="#p-samples-test06errorhandlingring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test06_error_handling.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test06_error_handling.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 6 - Error handling
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 6: Error handling</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 6: Error handling..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+<span class="c"># Safe methods return the error message instead of raising an error</span>
+cError = oLua.<span class="f">doStringSafe</span>(<span class="s">'error("This is a test error!")'</span>)
+? <span class="s">"doStringSafe() error: "</span> + cError
+
+aResult = oLua.<span class="f">callFunctionSafe</span>(<span class="s">"nonexistent_function"</span>, [])
+? <span class="s">"callFunctionSafe() success = "</span> + aResult[<span class="n">1</span>]
+? <span class="s">"callFunctionSafe() error   = "</span> + aResult[<span class="n">2</span>]
+
+<span class="c"># Errors inside a called function do not crash the program</span>
+oLua.<span class="f">doString</span>(<span class="s">'function divide(a, b) if b == 0 then error("division by zero") end return a / b end'</span>)
+aResult = oLua.<span class="f">callFunctionSafe</span>(<span class="s">"divide"</span>, [<span class="n">10</span>, <span class="n">0</span>])
+? <span class="s">"divide(10, 0) success = "</span> + aResult[<span class="n">1</span>]
+? <span class="s">"divide(10, 0) error   = "</span> + aResult[<span class="n">2</span>]
+
+<span class="c"># The other methods raise a Ring error</span>
+<span class="k">try</span>
+	oLua.<span class="f">doString</span>(<span class="s">'local x = nil + 1'</span>)
+<span class="k">catch</span>
+	? <span class="s">"Caught: "</span> + cCatchError
+<span class="k">done</span>
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test07evalcapturering">test07_eval_capture.ring<a class="anchor" href="#p-samples-test07evalcapturering">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test07_eval_capture.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test07_eval_capture.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 7 - Capture print() output
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 7: Capture print() output</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 7: Capture print() output..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+cOutput = oLua.<span class="f">eval</span>('
+	<span class="k">for</span> i = <span class="n">1</span>, <span class="n">5</span> do
+		print(<span class="s">"Count: "</span> .. i)
+	<span class="k">end</span>
+	print(<span class="s">"Done counting!"</span>)
+')
+
+? <span class="s">"Captured output:"</span>
+? cOutput
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test08tablefieldsring">test08_table_fields.ring<a class="anchor" href="#p-samples-test08tablefieldsring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test08_table_fields.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test08_table_fields.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 8 - Table fields
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 8: Table fields</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 8: Table fields..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+oLua.<span class="f">doString</span>(<span class="s">'myApp = { version = "1.0", author = "Unknown" }'</span>)
+oLua.<span class="f">setTableField</span>(<span class="s">"myApp"</span>, <span class="s">"author"</span>, <span class="s">"Sample User"</span>)
+oLua.<span class="f">setTableField</span>(<span class="s">"myApp"</span>, <span class="s">"language"</span>, <span class="s">"Ring"</span>)
+oLua.<span class="f">setTableField</span>(<span class="s">"myApp"</span>, <span class="s">"build"</span>, <span class="n">100</span>)
+
+? <span class="s">"myApp.author   = "</span> + oLua.<span class="f">getTableField</span>(<span class="s">"myApp"</span>, <span class="s">"author"</span>)
+? <span class="s">"myApp.version  = "</span> + oLua.<span class="f">getTableField</span>(<span class="s">"myApp"</span>, <span class="s">"version"</span>)
+? <span class="s">"myApp.language = "</span> + oLua.<span class="f">getTableField</span>(<span class="s">"myApp"</span>, <span class="s">"language"</span>)
+? <span class="s">"myApp.build    = "</span> + oLua.<span class="f">getTableField</span>(<span class="s">"myApp"</span>, <span class="s">"build"</span>)
+
+oLua.<span class="f">createTable</span>(<span class="s">"settings"</span>)
+oLua.<span class="f">setTableField</span>(<span class="s">"settings"</span>, <span class="s">"theme"</span>, <span class="s">"dark"</span>)
+oLua.<span class="f">doString</span>(<span class="s">'print("settings.theme = " .. settings.theme)'</span>)
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test09garbagecollectionring">test09_garbage_collection.ring<a class="anchor" href="#p-samples-test09garbagecollectionring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test09_garbage_collection.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test09_garbage_collection.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 9 - Garbage collection and version
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 9: Garbage collection and version</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 9: Garbage collection and version..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+? <span class="s">"Lua version : "</span> + oLua.<span class="f">version</span>()
+? <span class="s">"GC running  : "</span> + oLua.<span class="f">gcIsRunning</span>()
+
+oLua.<span class="f">doString</span>('
+	data = {}
+	<span class="k">for</span> i = <span class="n">1</span>, <span class="n">100000</span> do data[i] = <span class="s">"item "</span> .. i <span class="k">end</span>
+')
+? <span class="s">"Memory (KB) : "</span> + oLua.<span class="f">gcCount</span>()
+
+oLua.<span class="f">doString</span>(<span class="s">'data = nil'</span>)
+oLua.<span class="f">gcCollect</span>()
+? <span class="s">"After collect, Memory (KB) : "</span> + oLua.<span class="f">gcCount</span>()
+
+oLua.<span class="f">gcStop</span>()
+? <span class="s">"GC running after gcStop()    : "</span> + oLua.<span class="f">gcIsRunning</span>()
+oLua.<span class="f">gcRestart</span>()
+? <span class="s">"GC running after gcRestart() : "</span> + oLua.<span class="f">gcIsRunning</span>()
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test10multiplestatesring">test10_multiple_states.ring<a class="anchor" href="#p-samples-test10multiplestatesring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test10_multiple_states.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test10_multiple_states.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 10 - Multiple Lua states
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 10: Multiple Lua states</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 10: Multiple Lua states..."</span>
+
+oMulti = <span class="k">new</span> <span class="t">LuaMultiState</span>
+
+nState1 = oMulti.<span class="f">newState</span>()
+nState2 = oMulti.<span class="f">newState</span>()
+
+oMulti.<span class="f">state</span>(nState1).<span class="f">setNumber</span>(<span class="s">"x"</span>, <span class="n">100</span>)
+oMulti.<span class="f">state</span>(nState2).<span class="f">setNumber</span>(<span class="s">"x"</span>, <span class="n">200</span>)
+
+oMulti.<span class="f">state</span>(nState1).<span class="f">doString</span>(<span class="s">'result = x * 2'</span>)
+oMulti.<span class="f">state</span>(nState2).<span class="f">doString</span>(<span class="s">'result = x * 3'</span>)
+
+? <span class="s">"State 1 result: "</span> + oMulti.<span class="f">state</span>(nState1).<span class="f">getNumber</span>(<span class="s">"result"</span>)
+? <span class="s">"State 2 result: "</span> + oMulti.<span class="f">state</span>(nState2).<span class="f">getNumber</span>(<span class="s">"result"</span>)
+
+<span class="c"># Each state has its own globals</span>
+oMulti.<span class="f">doStringAll</span>(<span class="s">'counter = (counter or 0) + 1'</span>)
+oMulti.<span class="f">state</span>(nState1).<span class="f">doString</span>(<span class="s">'counter = counter + 10'</span>)
+? <span class="s">"States count    : "</span> + oMulti.<span class="f">count</span>()
+? <span class="s">"State 1 counter : "</span> + oMulti.<span class="f">state</span>(nState1).<span class="f">getNumber</span>(<span class="s">"counter"</span>)
+? <span class="s">"State 2 counter : "</span> + oMulti.<span class="f">state</span>(nState2).<span class="f">getNumber</span>(<span class="s">"counter"</span>)
+
+oMulti.<span class="f">closeAll</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test11closuresring">test11_closures.ring<a class="anchor" href="#p-samples-test11closuresring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test11_closures.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test11_closures.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 11 - Closures
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 11: Closures</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 11: Closures..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+oLua.<span class="f">doString</span>('
+	-- Fibonacci generator using a closure
+	<span class="k">function</span> <span class="f">fibonacci</span>()
+		local a, b = <span class="n">0</span>, <span class="n">1</span>
+		<span class="k">return</span> <span class="k">function</span>()
+			<span class="f">a</span>, b = b, a + b
+			<span class="k">return</span> a
+		<span class="k">end</span>
+	<span class="k">end</span>
+
+	-- Generate the first <span class="n">10</span> Fibonacci numbers
+	fib_result = {}
+	local gen = fibonacci()
+	<span class="k">for</span> i = <span class="n">1</span>, <span class="n">10</span> do
+		fib_result[i] = gen()
+	<span class="k">end</span>
+')
+
+aFib = oLua.<span class="f">getTable</span>(<span class="s">"fib_result"</span>)
+cFib = <span class="s">"Fibonacci: "</span>
+nCount = len(aFib)
+<span class="k">for</span> nItem = <span class="n">1</span> <span class="k">to</span> nCount
+	cFib += <span class="s">""</span> + aFib[nItem][<span class="n">2</span>] + <span class="s">" "</span>
+<span class="k">next</span>
+? cFib
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test12stringprocessingring">test12_string_processing.ring<a class="anchor" href="#p-samples-test12stringprocessingring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test12_string_processing.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test12_string_processing.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 12 - String processing
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 12: String processing</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 12: String processing..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+oLua.<span class="f">setString</span>(<span class="s">"input_text"</span>, <span class="s">"The Ring Programming Language is Great"</span>)
+oLua.<span class="f">doString</span>('
+	upper_text = string.<span class="f">upper</span>(input_text)
+	lower_text = string.<span class="f">lower</span>(input_text)
+	reversed = string.<span class="f">reverse</span>(input_text)
+	word_count = <span class="n">0</span>
+	<span class="k">for</span> word <span class="k">in</span> input_text:gmatch(<span class="s">"%S+"</span>) do
+		word_count = word_count + <span class="n">1</span>
+	<span class="k">end</span>
+')
+
+? <span class="s">"Original : "</span> + oLua.<span class="f">getString</span>(<span class="s">"input_text"</span>)
+? <span class="s">"Upper    : "</span> + oLua.<span class="f">getString</span>(<span class="s">"upper_text"</span>)
+? <span class="s">"Lower    : "</span> + oLua.<span class="f">getString</span>(<span class="s">"lower_text"</span>)
+? <span class="s">"Reversed : "</span> + oLua.<span class="f">getString</span>(<span class="s">"reversed"</span>)
+? <span class="s">"Words    : "</span> + oLua.<span class="f">getNumber</span>(<span class="s">"word_count"</span>)
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test13mathring">test13_math.ring<a class="anchor" href="#p-samples-test13mathring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test13_math.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test13_math.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 13 - Math
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 13: Math</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 13: Math..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+oLua.<span class="f">doString</span>('
+	math_results = {
+		{ <span class="s">"pi"</span>, math.pi },
+		{ <span class="s">"sqrt2"</span>, math.<span class="f">sqrt</span>(<span class="n">2</span>) },
+		{ <span class="s">"sin90"</span>, math.<span class="f">sin</span>(math.<span class="f">rad</span>(<span class="n">90</span>)) },
+		{ <span class="s">"log10_100"</span>, math.<span class="f">log</span>(<span class="n">100</span>, <span class="n">10</span>) },
+		{ <span class="s">"max_val"</span>, math.<span class="f">max</span>(<span class="n">10</span>, <span class="n">20</span>, <span class="n">5</span>, <span class="n">30</span>, <span class="n">15</span>) }
+	}
+')
+
+<span class="c"># Each item is [index, [[1, name], [2, value]]]</span>
+aMath = oLua.<span class="f">getTable</span>(<span class="s">"math_results"</span>)
+? <span class="s">"Math results from Lua:"</span>
+nCount = len(aMath)
+<span class="k">for</span> nItem = <span class="n">1</span> <span class="k">to</span> nCount
+	aEntry = aMath[nItem][<span class="n">2</span>]
+	? <span class="s">"  "</span> + aEntry[<span class="n">1</span>][<span class="n">2</span>] + <span class="s">" = "</span> + aEntry[<span class="n">2</span>][<span class="n">2</span>]
+<span class="k">next</span>
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test14nestedtablesring">test14_nested_tables.ring<a class="anchor" href="#p-samples-test14nestedtablesring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test14_nested_tables.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test14_nested_tables.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 14 - Nested tables
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 14: Nested tables</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 14: Nested tables..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+<span class="c"># Nested Ring lists become nested Lua tables</span>
+oLua.<span class="f">setTable</span>(<span class="s">"server"</span>, [
+	[<span class="s">"name"</span>, <span class="s">"Server A"</span>],
+	[<span class="s">"ports"</span>, [<span class="n">80</span>, <span class="n">443</span>, <span class="n">8080</span>]],
+	[<span class="s">"limits"</span>, [ [<span class="s">"users"</span>, <span class="n">100</span>], [<span class="s">"files"</span>, <span class="n">5000</span>] ]]
+])
+
+oLua.<span class="f">doString</span>('
+	print(<span class="s">"name   = "</span> .. server.name)
+	print(<span class="s">"ports  = "</span> .. table.<span class="f">concat</span>(server.ports, <span class="s">", "</span>))
+	print(<span class="s">"users  = "</span> .. server.limits.users)
+	print(<span class="s">"files  = "</span> .. server.limits.files)
+	server.limits.users = server.limits.users * <span class="n">2</span>
+')
+
+<span class="c"># Nested Lua tables come back as nested Ring lists</span>
+aLimits = oLua.<span class="f">getTableField</span>(<span class="s">"server"</span>, <span class="s">"limits"</span>)
+? <span class="s">"Limits from Lua:"</span>
+nCount = len(aLimits)
+<span class="k">for</span> nItem = <span class="n">1</span> <span class="k">to</span> nCount
+	? <span class="s">"  "</span> + aLimits[nItem][<span class="n">1</span>] + <span class="s">" = "</span> + aLimits[nItem][<span class="n">2</span>]
+<span class="k">next</span>
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test15luafilering">test15_lua_file.ring<a class="anchor" href="#p-samples-test15luafilering">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test15_lua_file.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test15_lua_file.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 15 - Run Lua files
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 15: Run Lua files</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 15: Run Lua files..."</span>
+
+cFileName = <span class="s">"test15_script.lua"</span>
+
+write(cFileName, '
+	<span class="k">function</span> <span class="f">square</span>(x)
+		<span class="k">return</span> x * x
+	<span class="k">end</span>
+	loaded_message = <span class="s">"Script loaded from file"</span>
+')
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+oLua.<span class="f">doFile</span>(cFileName)
+? oLua.<span class="f">getString</span>(<span class="s">"loaded_message"</span>)
+aResult = oLua.<span class="f">callFunction</span>(<span class="s">"square"</span>, [<span class="n">12</span>])
+? <span class="s">"square(12) = "</span> + aResult[<span class="n">1</span>]
+
+<span class="c"># loadFile() compiles the file and leaves the chunk on the stack</span>
+? <span class="s">"loadFile() status : "</span> + oLua.<span class="f">loadFile</span>(cFileName)
+? <span class="s">"Top of the stack  : "</span> + oLua.<span class="f">typeAt</span>(-<span class="n">1</span>)
+oLua.<span class="f">pop</span>(<span class="n">1</span>)
+
+? <span class="s">"doFileSafe() on a missing file: "</span> + oLua.<span class="f">doFileSafe</span>(<span class="s">"missing_file.lua"</span>)
+
+oLua.<span class="f">close</span>()
+remove(cFileName)
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test16stackoperationsring">test16_stack_operations.ring<a class="anchor" href="#p-samples-test16stackoperationsring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test16_stack_operations.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test16_stack_operations.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 16 - Stack operations
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 16: Stack operations</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 16: Stack operations..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+oLua.<span class="f">push</span>(<span class="s">"text"</span>)
+oLua.<span class="f">push</span>(<span class="n">25</span>)
+oLua.<span class="f">push</span>(<span class="n">2.5</span>)
+oLua.<span class="f">push</span>([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>])
+oLua.<span class="f">pushNil</span>()
+
+? <span class="s">"Stack size: "</span> + oLua.<span class="f">stackSize</span>()
+nCount = oLua.<span class="f">stackSize</span>()
+<span class="k">for</span> nIndex = <span class="n">1</span> <span class="k">to</span> nCount
+	? <span class="s">"  ["</span> + nIndex + <span class="s">"] "</span> + oLua.<span class="f">typeAt</span>(nIndex)
+<span class="k">next</span>
+
+? <span class="s">"Value at 1: "</span> + oLua.<span class="f">getAt</span>(<span class="n">1</span>)
+? <span class="s">"Value at 2: "</span> + oLua.<span class="f">getAt</span>(<span class="n">2</span>)
+? <span class="s">"Value at 3: "</span> + oLua.<span class="f">getAt</span>(<span class="n">3</span>)
+
+oLua.<span class="f">pop</span>(nCount)
+? <span class="s">"Stack size after pop: "</span> + oLua.<span class="f">stackSize</span>()
+
+? oLua.<span class="f">traceback</span>(<span class="s">"Traceback demo"</span>)
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test17quickfunctionsring">test17_quick_functions.ring<a class="anchor" href="#p-samples-test17quickfunctionsring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test17_quick_functions.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test17_quick_functions.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 17 - Quick functions
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 17: Quick functions</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 17: Quick functions..."</span>
+
+<span class="c"># Each function creates a Lua state, runs the code and closes the state</span>
+
+luaRun(<span class="s">'print("luaRun(): Hello from Lua!")'</span>)
+
+cOutput = luaEval('
+	<span class="k">for</span> i = <span class="n">1</span>, <span class="n">3</span> do
+		print(<span class="s">"luaEval(): line "</span> .. i)
+	<span class="k">end</span>
+')
+? cOutput
+
+<span class="k">try</span>
+	luaRun(<span class="s">'error("something went wrong")'</span>)
+<span class="k">catch</span>
+	? <span class="s">"Caught: "</span> + cCatchError
+<span class="k">done</span>
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test18dataprocessingring">test18_data_processing.ring<a class="anchor" href="#p-samples-test18dataprocessingring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test18_data_processing.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test18_data_processing.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 18 - Data processing
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 18: Data processing</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 18: Data processing..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># CSV-like data processing in Lua</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"--- CSV Data Processing ---"</span>
+
+oLua.<span class="f">setString</span>(<span class="s">"csv_data"</span>,
+	<span class="s">"Name,Age,Score"</span> + nl +
+	<span class="s">"User 1,25,92"</span> + nl +
+	<span class="s">"User 2,30,85"</span> + nl +
+	<span class="s">"User 3,22,97"</span> + nl +
+	<span class="s">"User 4,28,88"</span> + nl +
+	<span class="s">"User 5,35,91"</span>
+)
+
+oLua.<span class="f">doString</span>('
+	-- Parse CSV data
+	records = {}
+	local lines = {}
+	<span class="k">for</span> line <span class="k">in</span> csv_data:gmatch(<span class="s">"[^\n]+"</span>) do
+		lines[<span class="c">#lines + 1] = line</span>
+	<span class="k">end</span>
+
+	-- Extract headers
+	headers = {}
+	<span class="k">for</span> header <span class="k">in</span> lines[<span class="n">1</span>]:gmatch(<span class="s">"[^,]+"</span>) do
+		headers[<span class="c">#headers + 1] = header</span>
+	<span class="k">end</span>
+
+	-- Parse records
+	<span class="k">for</span> i = <span class="n">2</span>, <span class="c">#lines do</span>
+		local record = {}
+		local col = <span class="n">1</span>
+		<span class="k">for</span> value <span class="k">in</span> lines[i]:gmatch(<span class="s">"[^,]+"</span>) do
+			record[headers[col]] = value
+			col = col + <span class="n">1</span>
+		<span class="k">end</span>
+		records[<span class="c">#records + 1] = record</span>
+	<span class="k">end</span>
+
+	-- Analysis
+	total_score = <span class="n">0</span>
+	max_score = <span class="n">0</span>
+	max_name = <span class="s">""</span>
+	min_score = <span class="n">999</span>
+	min_name = <span class="s">""</span>
+	count = <span class="c">#records</span>
+
+	<span class="k">for</span> _, r <span class="k">in</span> ipairs(records) do
+		local score = tonumber(r.Score)
+		total_score = total_score + score
+		<span class="k">if</span> score &gt; max_score then
+			max_score = score
+			max_name = r.Name
+		<span class="k">end</span>
+		<span class="k">if</span> score &lt; min_score then
+			min_score = score
+			min_name = r.Name
+		<span class="k">end</span>
+	<span class="k">end</span>
+
+	avg_score = total_score / count
+
+	-- Sort by score (descending)
+	table.<span class="f">sort</span>(records, <span class="k">function</span>(<span class="f">a</span>, b)
+		<span class="k">return</span> tonumber(a.Score) &gt; tonumber(b.Score)
+	<span class="k">end</span>)
+
+	-- Build ranking
+	ranking = {}
+	<span class="k">for</span> i, r <span class="k">in</span> ipairs(records) do
+		ranking[i] = i .. <span class="s">". "</span> .. r.Name .. <span class="s">" (Score: "</span> .. r.Score .. <span class="s">")"</span>
+	<span class="k">end</span>
+')
+
+? <span class="s">"Total records: "</span> + oLua.<span class="f">getNumber</span>(<span class="s">"count"</span>)
+? <span class="s">"Average score: "</span> + oLua.<span class="f">getNumber</span>(<span class="s">"avg_score"</span>)
+? <span class="s">"Highest score: "</span> + oLua.<span class="f">getString</span>(<span class="s">"max_name"</span>) + <span class="s">" ("</span> + oLua.<span class="f">getNumber</span>(<span class="s">"max_score"</span>) + <span class="s">")"</span>
+? <span class="s">"Lowest score:  "</span> + oLua.<span class="f">getString</span>(<span class="s">"min_name"</span>) + <span class="s">" ("</span> + oLua.<span class="f">getNumber</span>(<span class="s">"min_score"</span>) + <span class="s">")"</span>
+? <span class="s">""</span>
+
+? <span class="s">"Rankings:"</span>
+aRanking = oLua.<span class="f">getTable</span>(<span class="s">"ranking"</span>)
+nCount = len(aRanking)
+<span class="k">for</span> nItem = <span class="n">1</span> <span class="k">to</span> nCount
+	? <span class="s">"  "</span> + aRanking[nItem][<span class="n">2</span>]
+<span class="k">next</span>
+? <span class="s">""</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Building a report object in Lua</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"--- Report Building ---"</span>
+
+oLua.<span class="f">doString</span>('
+	<span class="k">function</span> <span class="f">buildReport</span>(title, items)
+		local report = {
+			title = title,
+			count = <span class="c">#items,</span>
+			summary = <span class="s">""</span>
+		}
+		local total = <span class="n">0</span>
+		<span class="k">for</span> _, item <span class="k">in</span> ipairs(items) do
+			total = total + item
+		<span class="k">end</span>
+		report.summary = <span class="s">"Total: "</span> .. total .. <span class="s">", Average: "</span> ..
+			string.<span class="f">format</span>(<span class="s">"%.2f"</span>, total / <span class="c">#items)</span>
+		<span class="k">return</span> report
+	<span class="k">end</span>
+')
+
+aResult = oLua.<span class="f">callFunction</span>(<span class="s">"buildReport"</span>, [<span class="s">"Monthly Sales"</span>, [<span class="n">150</span>, <span class="n">230</span>, <span class="n">180</span>, <span class="n">290</span>, <span class="n">310</span>, <span class="n">270</span>]])
+aReport = aResult[<span class="n">1</span>]
+? <span class="s">"Report from Lua:"</span>
+nCount = len(aReport)
+<span class="k">for</span> nItem = <span class="n">1</span> <span class="k">to</span> nCount
+	? <span class="s">"  "</span> + aReport[nItem][<span class="n">1</span>] + <span class="s">": "</span> + aReport[nItem][<span class="n">2</span>]
+<span class="k">next</span>
+? <span class="s">""</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Pattern matching (Lua string library)</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"--- Pattern Matching ---"</span>
+
+oLua.<span class="f">setString</span>(<span class="s">"text"</span>, <span class="s">"Contact us at user1@example.com or user2@example.org for help. Visit https://example.com/help"</span>)
+
+oLua.<span class="f">doString</span>('
+	emails = {}
+	<span class="k">for</span> email <span class="k">in</span> text:gmatch(<span class="s">"[%w%.%-]+@[%w%.%-]+%.[%w]+"</span>) do
+		emails[<span class="c">#emails + 1] = email</span>
+	<span class="k">end</span>
+
+	urls = {}
+	<span class="k">for</span> url <span class="k">in</span> text:gmatch(<span class="s">"https?://[%w%.%-/]+"</span>) do
+		urls[<span class="c">#urls + 1] = url</span>
+	<span class="k">end</span>
+')
+
+? <span class="s">"Emails found:"</span>
+aEmails = oLua.<span class="f">getTable</span>(<span class="s">"emails"</span>)
+nCount = len(aEmails)
+<span class="k">for</span> nItem = <span class="n">1</span> <span class="k">to</span> nCount
+	? <span class="s">"  "</span> + aEmails[nItem][<span class="n">2</span>]
+<span class="k">next</span>
+
+? <span class="s">"URLs found:"</span>
+aURLs = oLua.<span class="f">getTable</span>(<span class="s">"urls"</span>)
+nCount = len(aURLs)
+<span class="k">for</span> nItem = <span class="n">1</span> <span class="k">to</span> nCount
+	? <span class="s">"  "</span> + aURLs[nItem][<span class="n">2</span>]
+<span class="k">next</span>
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<h3 id="p-samples-test19gamescriptingring">test19_game_scripting.ring<a class="anchor" href="#p-samples-test19gamescriptingring">#</a></h3>
+<details open class="src"><summary>samples/UsingLuaLib/test19_game_scripting.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingLuaLib/test19_game_scripting.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+	LuaLib Demo 19 - Game scripting
+*/</span>
+
+<span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Demo 19: Game scripting</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"Demo 19: Game scripting..."</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Game world written in Lua</span>
+<span class="c"># -------------------------------------------------------</span>
+oLua.<span class="f">doString</span>('
+	entities = {}
+	next_id = <span class="n">1</span>
+
+	<span class="k">function</span> <span class="f">createEntity</span>(name, x, y, health, attack)
+		local e = {
+			id = next_id,
+			name = name,
+			x = x, y = y,
+			health = health,
+			max_health = health,
+			attack = attack,
+			alive = <span class="k">true</span>,
+			inventory = {},
+			level = <span class="n">1</span>,
+			xp = <span class="n">0</span>
+		}
+		entities[next_id] = e
+		next_id = next_id + <span class="n">1</span>
+		<span class="k">return</span> e.id
+	<span class="k">end</span>
+
+	<span class="k">function</span> <span class="f">moveEntity</span>(id, dx, dy)
+		local e = entities[id]
+		<span class="k">if</span> e <span class="k">and</span> e.alive then
+			e.x = e.x + dx
+			e.y = e.y + dy
+			<span class="k">return</span> <span class="k">true</span>
+		<span class="k">end</span>
+		<span class="k">return</span> <span class="k">false</span>
+	<span class="k">end</span>
+
+	<span class="k">function</span> <span class="f">attackEntity</span>(attacker_id, target_id)
+		local atk = entities[attacker_id]
+		local def = entities[target_id]
+		<span class="k">if</span> <span class="k">not</span> atk <span class="k">or</span> <span class="k">not</span> def <span class="k">or</span> <span class="k">not</span> atk.alive <span class="k">or</span> <span class="k">not</span> def.alive then
+			<span class="k">return</span> <span class="s">"Invalid combat"</span>
+		<span class="k">end</span>
+
+		-- Damage with some variance
+		local damage = math.<span class="f">max</span>(<span class="n">1</span>, atk.attack + math.<span class="f">random</span>(-<span class="n">2</span>, <span class="n">2</span>))
+		def.health = def.health - damage
+
+		local msg = atk.name .. <span class="s">" attacks "</span> .. def.name ..
+			<span class="s">" for "</span> .. damage .. <span class="s">" damage!"</span>
+
+		<span class="k">if</span> def.health &lt;= <span class="n">0</span> then
+			def.health = <span class="n">0</span>
+			def.alive = <span class="k">false</span>
+			atk.xp = atk.xp + <span class="n">50</span>
+			msg = msg .. <span class="s">"\n"</span> .. def.name .. <span class="s">" is defeated!"</span>
+			<span class="k">if</span> atk.xp &gt;= atk.level * <span class="n">100</span> then
+				atk.level = atk.level + <span class="n">1</span>
+				atk.attack = atk.attack + <span class="n">2</span>
+				atk.max_health = atk.max_health + <span class="n">10</span>
+				atk.health = atk.max_health
+				msg = msg .. <span class="s">"\n"</span> .. atk.name .. <span class="s">" leveled up to "</span> .. atk.level .. <span class="s">"!"</span>
+			<span class="k">end</span>
+		<span class="k">else</span>
+			msg = msg .. <span class="s">" ("</span> .. def.name .. <span class="s">" HP: "</span> .. def.health ..
+				<span class="s">"/"</span> .. def.max_health .. <span class="s">")"</span>
+		<span class="k">end</span>
+
+		<span class="k">return</span> msg
+	<span class="k">end</span>
+
+	<span class="k">function</span> <span class="f">isAlive</span>(id)
+		<span class="k">return</span> entities[id] ~= nil <span class="k">and</span> entities[id].alive
+	<span class="k">end</span>
+
+	<span class="k">function</span> <span class="f">getEntityInfo</span>(id)
+		local e = entities[id]
+		<span class="k">if</span> <span class="k">not</span> e then <span class="k">return</span> nil <span class="k">end</span>
+		<span class="k">return</span> {
+			name = e.name,
+			x = e.x, y = e.y,
+			health = e.health,
+			max_health = e.max_health,
+			attack = e.attack,
+			level = e.level,
+			xp = e.xp,
+			items = <span class="c">#e.inventory</span>
+		}
+	<span class="k">end</span>
+
+	<span class="k">function</span> <span class="f">healEntity</span>(id, amount)
+		local e = entities[id]
+		<span class="k">if</span> e <span class="k">and</span> e.alive then
+			e.health = math.<span class="f">min</span>(e.max_health, e.health + amount)
+			<span class="k">return</span> e.name .. <span class="s">" healed for "</span> .. amount ..
+				<span class="s">" (HP: "</span> .. e.health .. <span class="s">"/"</span> .. e.max_health .. <span class="s">")"</span>
+		<span class="k">end</span>
+		<span class="k">return</span> <span class="s">"Cannot heal"</span>
+	<span class="k">end</span>
+
+	<span class="k">function</span> <span class="f">addItem</span>(id, item_name)
+		local e = entities[id]
+		<span class="k">if</span> e then
+			e.inventory[<span class="c">#e.inventory + 1] = item_name</span>
+			<span class="k">return</span> e.name .. <span class="s">" obtained: "</span> .. item_name
+		<span class="k">end</span>
+		<span class="k">return</span> <span class="s">"Entity not found"</span>
+	<span class="k">end</span>
+
+	math.<span class="f">randomseed</span>(os.<span class="f">time</span>())
+')
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Create the entities from Ring</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"--- Creating Game World ---"</span>
+
+nHeroId = oLua.<span class="f">callFunction</span>(<span class="s">"createEntity"</span>, [<span class="s">"Hero"</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">100</span>, <span class="n">15</span>])[<span class="n">1</span>]
+? <span class="s">"Created Hero (ID: "</span> + nHeroId + <span class="s">")"</span>
+
+nGoblinId = oLua.<span class="f">callFunction</span>(<span class="s">"createEntity"</span>, [<span class="s">"Goblin"</span>, <span class="n">5</span>, <span class="n">3</span>, <span class="n">30</span>, <span class="n">8</span>])[<span class="n">1</span>]
+? <span class="s">"Created Goblin (ID: "</span> + nGoblinId + <span class="s">")"</span>
+
+nDragonId = oLua.<span class="f">callFunction</span>(<span class="s">"createEntity"</span>, [<span class="s">"Dragon"</span>, <span class="n">10</span>, <span class="n">10</span>, <span class="n">200</span>, <span class="n">25</span>])[<span class="n">1</span>]
+? <span class="s">"Created Dragon (ID: "</span> + nDragonId + <span class="s">")"</span>
+? <span class="s">""</span>
+
+<span class="c"># -------------------------------------------------------</span>
+<span class="c"># Game simulation</span>
+<span class="c"># -------------------------------------------------------</span>
+? <span class="s">"--- Game Simulation ---"</span>
+? <span class="s">""</span>
+
+? <span class="s">"[Hero moves towards Goblin]"</span>
+oLua.<span class="f">callFunction</span>(<span class="s">"moveEntity"</span>, [nHeroId, <span class="n">3</span>, <span class="n">2</span>])
+
+? oLua.<span class="f">callFunction</span>(<span class="s">"addItem"</span>, [nHeroId, <span class="s">"Iron Sword"</span>])[<span class="n">1</span>]
+? oLua.<span class="f">callFunction</span>(<span class="s">"addItem"</span>, [nHeroId, <span class="s">"Health Potion"</span>])[<span class="n">1</span>]
+? <span class="s">""</span>
+
+? <span class="s">"[Combat: Hero vs Goblin]"</span>
+<span class="k">for</span> nRound = <span class="n">1</span> <span class="k">to</span> <span class="n">5</span>
+	? oLua.<span class="f">callFunction</span>(<span class="s">"attackEntity"</span>, [nHeroId, nGoblinId])[<span class="n">1</span>]
+	<span class="k">if</span> ! oLua.<span class="f">callFunction</span>(<span class="s">"isAlive"</span>, [nGoblinId])[<span class="n">1</span>]
+		<span class="k">exit</span>
+	<span class="k">ok</span>
+	? oLua.<span class="f">callFunction</span>(<span class="s">"attackEntity"</span>, [nGoblinId, nHeroId])[<span class="n">1</span>]
+<span class="k">next</span>
+? <span class="s">""</span>
+
+? <span class="s">"[Healing]"</span>
+? oLua.<span class="f">callFunction</span>(<span class="s">"healEntity"</span>, [nHeroId, <span class="n">30</span>])[<span class="n">1</span>]
+? <span class="s">""</span>
+
+? <span class="s">"--- Hero Status ---"</span>
+aInfo = oLua.<span class="f">callFunction</span>(<span class="s">"getEntityInfo"</span>, [nHeroId])[<span class="n">1</span>]
+nCount = len(aInfo)
+<span class="k">for</span> nItem = <span class="n">1</span> <span class="k">to</span> nCount
+	? <span class="s">"  "</span> + aInfo[nItem][<span class="n">1</span>] + <span class="s">": "</span> + aInfo[nItem][<span class="n">2</span>]
+<span class="k">next</span>
+
+oLua.<span class="f">close</span>()
+? <span class="s">""</span></code></pre></div></details>
+<div class="pager"><a href="#p-getting-started"><small>Previous</small>Getting started</a><a class="next" href="#p-api-luastate"><small>Next</small>LuaState</a></div>
+<footer class="site">RingLua - Lua 5.5 for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-luastate"><article>
+<h1>LuaState</h1><p class="lead">The class that runs Lua code, exchanges data and calls Lua functions.</p>
+<h2 id="p-api-luastate-luastate-class">LuaState Class<a class="anchor" href="#p-api-luastate-luastate-class">#</a></h2>
+<p>A Lua state with all the standard Lua libraries loaded. Both <code>new LuaState</code> and <code>new LuaState()</code> create the state.</p>
+<p>The Lua state is a managed C pointer: when no variable refers to it, the Ring VM closes it and frees its memory (when it frees its temporary lists: at the latest when the function returns, regularly inside loops, or at program exit). Call <code>close()</code> to free the state at once.</p>
+<p>Errors raised by Lua code, by metamethods (for example a strict <code>_G</code> that rejects unknown globals) and by invalid calls are raised as Ring errors starting with <code>Lua Error: </code>, and can be caught with <code>try/catch</code>. They never end the program.</p>
+<p>Copies of a <code>LuaState</code> object (for example <code>oCopy = oLua</code>, or <code>oState = oMulti.state(1)</code>) share the same Lua state, which stays open while any copy exists. After <code>close()</code> on any copy, the other copies raise <code>Lua Error: The Lua state is closed</code> instead of using the freed state.</p>
+<h3 id="p-api-luastate-lifecycle">Lifecycle<a class="anchor" href="#p-api-luastate-lifecycle">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>close()</code></td><td>Close the Lua state and free its resources now (calling it again does nothing)</td></tr><tr><td><code>isOpen()</code></td><td>Return true if the state is open</td></tr><tr><td><code>version()</code></td><td>Return the Lua version number (<code>505</code> for Lua 5.5)</td></tr><tr><td><code>getPointer()</code></td><td>Return the <code>lua_State</code> pointer, to use with the Lua C API functions (raises an error if the state is closed)</td></tr></tbody></table></div>
+<h3 id="p-api-luastate-code-execution">Code Execution<a class="anchor" href="#p-api-luastate-code-execution">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>doString(cCode)</code></td><td>Run a Lua code string; raises a Ring error on failure</td></tr><tr><td><code>doStringSafe(cCode)</code></td><td>Run a Lua code string; returns the error message, or <code>""</code> on success</td></tr><tr><td><code>doFile(cFileName)</code></td><td>Run a Lua file; raises a Ring error on failure</td></tr><tr><td><code>doFileSafe(cFileName)</code></td><td>Run a Lua file; returns the error message, or <code>""</code> on success</td></tr><tr><td><code>loadString(cCode)</code></td><td>Compile a Lua code string and push it as a function; returns <code>LUA_OK</code> on success</td></tr><tr><td><code>loadFile(cFileName)</code></td><td>Compile a Lua file and push it as a function; returns <code>LUA_OK</code> on success</td></tr><tr><td><code>eval(cCode)</code></td><td>Run a Lua code string and return the output of <code>print()</code> (lines joined with new lines); errors are returned as <code>"Error: ..."</code></td></tr></tbody></table></div>
+<h3 id="p-api-luastate-global-variables">Global Variables<a class="anchor" href="#p-api-luastate-global-variables">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setValue(cName, vValue)</code></td><td>Set a Lua global to a Ring string, number or list</td></tr><tr><td><code>setString(cName, cValue)</code></td><td>Set a Lua global string</td></tr><tr><td><code>setNumber(cName, nValue)</code></td><td>Set a Lua global number</td></tr><tr><td><code>setBoolean(cName, lValue)</code></td><td>Set a Lua global boolean</td></tr><tr><td><code>setNil(cName)</code></td><td>Set a Lua global to <code>nil</code></td></tr><tr><td><code>setTable(cName, aList)</code></td><td>Set a Lua global table from a Ring list (see below)</td></tr><tr><td><code>getValue(cName)</code></td><td>Return a Lua global as a Ring value (string, number, list for tables, <code>NULL</code> for nil and other types)</td></tr><tr><td><code>getString(cName)</code></td><td>Return a Lua global string (numbers are converted; other types return <code>""</code>)</td></tr><tr><td><code>getNumber(cName)</code></td><td>Return a Lua global number (<code>0</code> if it is not a number)</td></tr><tr><td><code>getBoolean(cName)</code></td><td>Return a Lua global as a boolean (<code>1</code> or <code>0</code>)</td></tr><tr><td><code>getTable(cName)</code></td><td>Return a Lua global table as a Ring list (<code>[]</code> if it is not a table)</td></tr><tr><td><code>getType(cName)</code></td><td>Return the Lua type name of a global: <code>"nil"</code>, <code>"boolean"</code>, <code>"number"</code>, <code>"string"</code>, <code>"table"</code>, <code>"function"</code>, <code>"userdata"</code> or <code>"thread"</code></td></tr></tbody></table></div>
+<h3 id="p-api-luastate-function-calling">Function Calling<a class="anchor" href="#p-api-luastate-function-calling">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>callFunction(cFunc, aArgs)</code></td><td>Call a Lua global function and return a list of its return values; raises a Ring error on failure</td></tr><tr><td><code>callFunctionSafe(cFunc, aArgs)</code></td><td>Same as <code>callFunction()</code>; returns <code>[True, aResults]</code> on success or <code>[False, cError]</code> on failure</td></tr></tbody></table></div>
+<h3 id="p-api-luastate-table-fields">Table Fields<a class="anchor" href="#p-api-luastate-table-fields">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>createTable(cName)</code></td><td>Create an empty Lua global table</td></tr><tr><td><code>setTableField(cTableName, cFieldName, vValue)</code></td><td>Set a field of a Lua global table; raises a Ring error if the global is not a table</td></tr><tr><td><code>getTableField(cTableName, cFieldName)</code></td><td>Return a field of a Lua global table (<code>NULL</code> if the global is not a table)</td></tr></tbody></table></div>
+<h3 id="p-api-luastate-garbage-collection">Garbage Collection<a class="anchor" href="#p-api-luastate-garbage-collection">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>gcCollect()</code></td><td>Run a full garbage collection cycle</td></tr><tr><td><code>gcStop()</code></td><td>Stop the garbage collector</td></tr><tr><td><code>gcRestart()</code></td><td>Restart the garbage collector</td></tr><tr><td><code>gcCount()</code></td><td>Return the memory used by Lua in KB</td></tr><tr><td><code>gcStep(nStepSize)</code></td><td>Run an incremental garbage collection step</td></tr><tr><td><code>gcIsRunning()</code></td><td>Return true if the garbage collector is running</td></tr></tbody></table></div>
+<h3 id="p-api-luastate-stack-advanced">Stack (Advanced)<a class="anchor" href="#p-api-luastate-stack-advanced">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>stackSize()</code></td><td>Return the number of values on the Lua stack</td></tr><tr><td><code>pop(nCount)</code></td><td>Pop values from the stack</td></tr><tr><td><code>push(vValue)</code></td><td>Push a Ring string, number or list</td></tr><tr><td><code>pushNil()</code></td><td>Push <code>nil</code></td></tr><tr><td><code>typeAt(nIndex)</code></td><td>Return the Lua type name of the value at a stack index</td></tr><tr><td><code>getAt(nIndex)</code></td><td>Return the value at a stack index as a Ring value</td></tr><tr><td><code>traceback(cMsg)</code></td><td>Return a Lua stack traceback that starts with <code>cMsg</code></td></tr></tbody></table></div>
+<h3 id="p-api-luastate-lists-and-tables">Lists and Tables<a class="anchor" href="#p-api-luastate-lists-and-tables">#</a></h3>
+<p>Ring lists are converted to Lua tables as follows:</p>
+<ul><li>Strings and numbers become sequence items: <code>["a", "b"]</code> becomes <code>{"a", "b"}</code></li><li>A sub-list of two items whose first item is a string or a number is a key/value pair: <code>[["host", "localhost"]]</code> becomes <code>{host = "localhost"}</code></li><li>Any other sub-list becomes a nested table: <code>[["ports", [80, 443]]]</code> becomes <code>{ports = {80, 443}}</code></li></ul>
+<p>Lua tables are converted to Ring lists of <code>[key, value]</code> pairs (nested tables become nested lists):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oLua.<span class="f">doString</span>(<span class="s">'person = { name = "Sample User", tags = {"a", "b"} }'</span>)
+? oLua.<span class="f">getTable</span>(<span class="s">"person"</span>)
+<span class="c"># [ ["name", "Sample User"], ["tags", [ [1, "a"], [2, "b"] ]] ]</span></code></pre></div>
+<p>Lua booleans become <code>1</code> or <code>0</code>; functions, userdata and threads become their type name (for example <code>"function"</code>). A table that contains itself becomes the string <code>"table"</code>, and nesting is limited to 64 levels. A Ring list that contains itself (using <code>ref()</code>) becomes <code>nil</code> at the repeated place. Keys follow the order of Lua's <code>pairs()</code>, so the order of keys that are not sequence indexes is not guaranteed.</p>
+<div class="pager"><a href="#p-samples"><small>Previous</small>Samples</a><a class="next" href="#p-api-functions"><small>Next</small>Functions and LuaMultiState</a></div>
+<footer class="site">RingLua - Lua 5.5 for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api-functions"><article>
+<h1>Functions and LuaMultiState</h1><p class="lead">The quick functions, the pool of isolated states and the Lua C API.</p>
+<h2 id="p-api-functions-quick-functions">Quick Functions<a class="anchor" href="#p-api-functions-quick-functions">#</a></h2>
+<p><code>luaRun()</code>, <code>luaRunFile()</code> and <code>luaEval()</code> create a Lua state, run the code, then close the state.</p>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>luaRun(cCode)</code></td><td>Run a Lua code string; raises a Ring error if the code fails</td></tr><tr><td><code>luaRunFile(cFileName)</code></td><td>Run a Lua file; raises a Ring error if the file fails</td></tr><tr><td><code>luaEval(cCode)</code></td><td>Run a Lua code string and return the output of <code>print()</code> as a string</td></tr><tr><td><code>luaPushValue(pLuaState, vValue)</code></td><td>Push a Ring string, number or list onto the stack of a <code>lua_State</code> pointer (other values push <code>nil</code>); strings may contain <code>char(0)</code></td></tr><tr><td><code>luaStackValue(pLuaState, nIndex)</code></td><td>Return the value at a stack index as a Ring value, without popping it</td></tr><tr><td><code>luaPopValue(pLuaState)</code></td><td>Return the value on the top of the stack and pop it</td></tr></tbody></table></div>
+<h2 id="p-api-functions-luamultistate-class">LuaMultiState Class<a class="anchor" href="#p-api-functions-luamultistate-class">#</a></h2>
+<p>A pool of isolated Lua states.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>newState()</code></td><td>Create a new <code>LuaState</code>, add it to the pool and return its index</td></tr><tr><td><code>state(nIndex)</code></td><td>Return the <code>LuaState</code> at an index; raises a Ring error for an invalid index</td></tr><tr><td><code>closeState(nIndex)</code></td><td>Close the state at an index (it stays in the pool)</td></tr><tr><td><code>closeAll()</code></td><td>Close all the states and empty the pool</td></tr><tr><td><code>count()</code></td><td>Return the number of states in the pool</td></tr><tr><td><code>doStringAll(cCode)</code></td><td>Run a Lua code string in every state; returns a list of error messages (<code>""</code> on success)</td></tr></tbody></table></div>
+<h2 id="p-api-functions-lua-c-api">Lua C API<a class="anchor" href="#p-api-functions-lua-c-api">#</a></h2>
+<p>The Lua C API functions wrapped by the extension can be used directly with the pointer returned by <code>getPointer()</code>. Unlike the <code>LuaState</code> methods, some of the raw functions are not protected: an error inside them ends the program (Lua panic).</p>
+<div class="pager"><a href="#p-api-luastate"><small>Previous</small>LuaState</a><span></span></div>
+<footer class="site">RingLua - Lua 5.5 for Ring, made with ringdoc.</footer>
+</article></section></main>
+<script>/* a short code block stays on one page; a long one may be split */
+document.querySelectorAll('.code').forEach(function (c) { if (c.offsetHeight < 480) { c.classList.add('keep'); } });</script></body></html>

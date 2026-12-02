@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions and LuaMultiState · RingLua</title>
+<meta name="description" content="The quick functions, the pool of isolated states and the Lua C API.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">L</span>RingLua<small>Lua 5.5 for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-luastate.html">LuaState</a>
+<a href="api-functions.html" class="cur">Functions and LuaMultiState</a>
+</nav>
+<main>
+<article>
+<h1>Functions and LuaMultiState</h1><p class="lead">The quick functions, the pool of isolated states and the Lua C API.</p>
+<h2 id="quick-functions">Quick Functions<a class="anchor" href="#quick-functions">#</a></h2>
+<p><code>luaRun()</code>, <code>luaRunFile()</code> and <code>luaEval()</code> create a Lua state, run the code, then close the state.</p>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>luaRun(cCode)</code></td><td>Run a Lua code string; raises a Ring error if the code fails</td></tr><tr><td><code>luaRunFile(cFileName)</code></td><td>Run a Lua file; raises a Ring error if the file fails</td></tr><tr><td><code>luaEval(cCode)</code></td><td>Run a Lua code string and return the output of <code>print()</code> as a string</td></tr><tr><td><code>luaPushValue(pLuaState, vValue)</code></td><td>Push a Ring string, number or list onto the stack of a <code>lua_State</code> pointer (other values push <code>nil</code>); strings may contain <code>char(0)</code></td></tr><tr><td><code>luaStackValue(pLuaState, nIndex)</code></td><td>Return the value at a stack index as a Ring value, without popping it</td></tr><tr><td><code>luaPopValue(pLuaState)</code></td><td>Return the value on the top of the stack and pop it</td></tr></tbody></table></div>
+<h2 id="luamultistate-class">LuaMultiState Class<a class="anchor" href="#luamultistate-class">#</a></h2>
+<p>A pool of isolated Lua states.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>newState()</code></td><td>Create a new <code>LuaState</code>, add it to the pool and return its index</td></tr><tr><td><code>state(nIndex)</code></td><td>Return the <code>LuaState</code> at an index; raises a Ring error for an invalid index</td></tr><tr><td><code>closeState(nIndex)</code></td><td>Close the state at an index (it stays in the pool)</td></tr><tr><td><code>closeAll()</code></td><td>Close all the states and empty the pool</td></tr><tr><td><code>count()</code></td><td>Return the number of states in the pool</td></tr><tr><td><code>doStringAll(cCode)</code></td><td>Run a Lua code string in every state; returns a list of error messages (<code>""</code> on success)</td></tr></tbody></table></div>
+<h2 id="lua-c-api">Lua C API<a class="anchor" href="#lua-c-api">#</a></h2>
+<p>The Lua C API functions wrapped by the extension can be used directly with the pointer returned by <code>getPointer()</code>. Unlike the <code>LuaState</code> methods, some of the raw functions are not protected: an error inside them ends the program (Lua panic).</p>
+<div class="pager"><a href="api-luastate.html"><small>Previous</small>LuaState</a><span></span></div>
+<footer class="site">RingLua - Lua 5.5 for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

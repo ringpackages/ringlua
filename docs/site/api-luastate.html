@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuaState · RingLua</title>
+<meta name="description" content="The class that runs Lua code, exchanges data and calls Lua functions.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">L</span>RingLua<small>Lua 5.5 for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-luastate.html" class="cur">LuaState</a>
+<a href="api-functions.html">Functions and LuaMultiState</a>
+</nav>
+<main>
+<article>
+<h1>LuaState</h1><p class="lead">The class that runs Lua code, exchanges data and calls Lua functions.</p>
+<h2 id="luastate-class">LuaState Class<a class="anchor" href="#luastate-class">#</a></h2>
+<p>A Lua state with all the standard Lua libraries loaded. Both <code>new LuaState</code> and <code>new LuaState()</code> create the state.</p>
+<p>The Lua state is a managed C pointer: when no variable refers to it, the Ring VM closes it and frees its memory (when it frees its temporary lists: at the latest when the function returns, regularly inside loops, or at program exit). Call <code>close()</code> to free the state at once.</p>
+<p>Errors raised by Lua code, by metamethods (for example a strict <code>_G</code> that rejects unknown globals) and by invalid calls are raised as Ring errors starting with <code>Lua Error: </code>, and can be caught with <code>try/catch</code>. They never end the program.</p>
+<p>Copies of a <code>LuaState</code> object (for example <code>oCopy = oLua</code>, or <code>oState = oMulti.state(1)</code>) share the same Lua state, which stays open while any copy exists. After <code>close()</code> on any copy, the other copies raise <code>Lua Error: The Lua state is closed</code> instead of using the freed state.</p>
+<h3 id="lifecycle">Lifecycle<a class="anchor" href="#lifecycle">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>close()</code></td><td>Close the Lua state and free its resources now (calling it again does nothing)</td></tr><tr><td><code>isOpen()</code></td><td>Return true if the state is open</td></tr><tr><td><code>version()</code></td><td>Return the Lua version number (<code>505</code> for Lua 5.5)</td></tr><tr><td><code>getPointer()</code></td><td>Return the <code>lua_State</code> pointer, to use with the Lua C API functions (raises an error if the state is closed)</td></tr></tbody></table></div>
+<h3 id="code-execution">Code Execution<a class="anchor" href="#code-execution">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>doString(cCode)</code></td><td>Run a Lua code string; raises a Ring error on failure</td></tr><tr><td><code>doStringSafe(cCode)</code></td><td>Run a Lua code string; returns the error message, or <code>""</code> on success</td></tr><tr><td><code>doFile(cFileName)</code></td><td>Run a Lua file; raises a Ring error on failure</td></tr><tr><td><code>doFileSafe(cFileName)</code></td><td>Run a Lua file; returns the error message, or <code>""</code> on success</td></tr><tr><td><code>loadString(cCode)</code></td><td>Compile a Lua code string and push it as a function; returns <code>LUA_OK</code> on success</td></tr><tr><td><code>loadFile(cFileName)</code></td><td>Compile a Lua file and push it as a function; returns <code>LUA_OK</code> on success</td></tr><tr><td><code>eval(cCode)</code></td><td>Run a Lua code string and return the output of <code>print()</code> (lines joined with new lines); errors are returned as <code>"Error: ..."</code></td></tr></tbody></table></div>
+<h3 id="global-variables">Global Variables<a class="anchor" href="#global-variables">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setValue(cName, vValue)</code></td><td>Set a Lua global to a Ring string, number or list</td></tr><tr><td><code>setString(cName, cValue)</code></td><td>Set a Lua global string</td></tr><tr><td><code>setNumber(cName, nValue)</code></td><td>Set a Lua global number</td></tr><tr><td><code>setBoolean(cName, lValue)</code></td><td>Set a Lua global boolean</td></tr><tr><td><code>setNil(cName)</code></td><td>Set a Lua global to <code>nil</code></td></tr><tr><td><code>setTable(cName, aList)</code></td><td>Set a Lua global table from a Ring list (see below)</td></tr><tr><td><code>getValue(cName)</code></td><td>Return a Lua global as a Ring value (string, number, list for tables, <code>NULL</code> for nil and other types)</td></tr><tr><td><code>getString(cName)</code></td><td>Return a Lua global string (numbers are converted; other types return <code>""</code>)</td></tr><tr><td><code>getNumber(cName)</code></td><td>Return a Lua global number (<code>0</code> if it is not a number)</td></tr><tr><td><code>getBoolean(cName)</code></td><td>Return a Lua global as a boolean (<code>1</code> or <code>0</code>)</td></tr><tr><td><code>getTable(cName)</code></td><td>Return a Lua global table as a Ring list (<code>[]</code> if it is not a table)</td></tr><tr><td><code>getType(cName)</code></td><td>Return the Lua type name of a global: <code>"nil"</code>, <code>"boolean"</code>, <code>"number"</code>, <code>"string"</code>, <code>"table"</code>, <code>"function"</code>, <code>"userdata"</code> or <code>"thread"</code></td></tr></tbody></table></div>
+<h3 id="function-calling">Function Calling<a class="anchor" href="#function-calling">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>callFunction(cFunc, aArgs)</code></td><td>Call a Lua global function and return a list of its return values; raises a Ring error on failure</td></tr><tr><td><code>callFunctionSafe(cFunc, aArgs)</code></td><td>Same as <code>callFunction()</code>; returns <code>[True, aResults]</code> on success or <code>[False, cError]</code> on failure</td></tr></tbody></table></div>
+<h3 id="table-fields">Table Fields<a class="anchor" href="#table-fields">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>createTable(cName)</code></td><td>Create an empty Lua global table</td></tr><tr><td><code>setTableField(cTableName, cFieldName, vValue)</code></td><td>Set a field of a Lua global table; raises a Ring error if the global is not a table</td></tr><tr><td><code>getTableField(cTableName, cFieldName)</code></td><td>Return a field of a Lua global table (<code>NULL</code> if the global is not a table)</td></tr></tbody></table></div>
+<h3 id="garbage-collection">Garbage Collection<a class="anchor" href="#garbage-collection">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>gcCollect()</code></td><td>Run a full garbage collection cycle</td></tr><tr><td><code>gcStop()</code></td><td>Stop the garbage collector</td></tr><tr><td><code>gcRestart()</code></td><td>Restart the garbage collector</td></tr><tr><td><code>gcCount()</code></td><td>Return the memory used by Lua in KB</td></tr><tr><td><code>gcStep(nStepSize)</code></td><td>Run an incremental garbage collection step</td></tr><tr><td><code>gcIsRunning()</code></td><td>Return true if the garbage collector is running</td></tr></tbody></table></div>
+<h3 id="stack-advanced">Stack (Advanced)<a class="anchor" href="#stack-advanced">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>stackSize()</code></td><td>Return the number of values on the Lua stack</td></tr><tr><td><code>pop(nCount)</code></td><td>Pop values from the stack</td></tr><tr><td><code>push(vValue)</code></td><td>Push a Ring string, number or list</td></tr><tr><td><code>pushNil()</code></td><td>Push <code>nil</code></td></tr><tr><td><code>typeAt(nIndex)</code></td><td>Return the Lua type name of the value at a stack index</td></tr><tr><td><code>getAt(nIndex)</code></td><td>Return the value at a stack index as a Ring value</td></tr><tr><td><code>traceback(cMsg)</code></td><td>Return a Lua stack traceback that starts with <code>cMsg</code></td></tr></tbody></table></div>
+<h3 id="lists-and-tables">Lists and Tables<a class="anchor" href="#lists-and-tables">#</a></h3>
+<p>Ring lists are converted to Lua tables as follows:</p>
+<ul><li>Strings and numbers become sequence items: <code>["a", "b"]</code> becomes <code>{"a", "b"}</code></li><li>A sub-list of two items whose first item is a string or a number is a key/value pair: <code>[["host", "localhost"]]</code> becomes <code>{host = "localhost"}</code></li><li>Any other sub-list becomes a nested table: <code>[["ports", [80, 443]]]</code> becomes <code>{ports = {80, 443}}</code></li></ul>
+<p>Lua tables are converted to Ring lists of <code>[key, value]</code> pairs (nested tables become nested lists):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oLua.<span class="f">doString</span>(<span class="s">'person = { name = "Sample User", tags = {"a", "b"} }'</span>)
+? oLua.<span class="f">getTable</span>(<span class="s">"person"</span>)
+<span class="c"># [ ["name", "Sample User"], ["tags", [ [1, "a"], [2, "b"] ]] ]</span></code></pre></div>
+<p>Lua booleans become <code>1</code> or <code>0</code>; functions, userdata and threads become their type name (for example <code>"function"</code>). A table that contains itself becomes the string <code>"table"</code>, and nesting is limited to 64 levels. A Ring list that contains itself (using <code>ref()</code>) becomes <code>nil</code> at the repeated place. Keys follow the order of Lua's <code>pairs()</code>, so the order of keys that are not sequence indexes is not guaranteed.</p>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="api-functions.html"><small>Next</small>Functions and LuaMultiState</a></div>
+<footer class="site">RingLua - Lua 5.5 for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

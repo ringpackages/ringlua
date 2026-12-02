@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · RingLua</title>
+<meta name="description" content="Install the package, see it run and write the first program.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">L</span>RingLua<small>Lua 5.5 for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-luastate.html">LuaState</a>
+<a href="api-functions.html">Functions and LuaMultiState</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package, see it run and write the first program.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install ringlua from ringpackages</code></pre></div>
+<h2 id="screen-shot">Screen shot<a class="anchor" href="#screen-shot">#</a></h2>
+<figure class="shot"><img src="img/ringlua_shot1.png" alt="Screen Shot 1" loading="lazy"><figcaption>Screen Shot 1</figcaption></figure>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+oLua = <span class="k">new</span> <span class="t">LuaState</span>
+
+<span class="c"># Execute Lua code</span>
+oLua.<span class="f">doString</span>(<span class="s">'print("Hello from Lua!")'</span>)
+
+<span class="c"># Pass data from Ring to Lua</span>
+oLua.<span class="f">setString</span>(<span class="s">"name"</span>, <span class="s">"Ring"</span>)
+oLua.<span class="f">setNumber</span>(<span class="s">"version"</span>, <span class="n">1.28</span>)
+
+<span class="c"># Get data from Lua</span>
+oLua.<span class="f">doString</span>(<span class="s">'result = name .. " v" .. version'</span>)
+? oLua.<span class="f">getString</span>(<span class="s">"result"</span>)            <span class="c"># Output: Ring v1.28</span>
+
+<span class="c"># Call Lua functions</span>
+oLua.<span class="f">doString</span>(<span class="s">'function add(a, b) return a + b end'</span>)
+aResult = oLua.<span class="f">callFunction</span>(<span class="s">"add"</span>, [<span class="n">10</span>, <span class="n">20</span>])
+? aResult[<span class="n">1</span>]                           <span class="c"># Output: 30</span>
+
+<span class="c"># Exchange tables and lists</span>
+oLua.<span class="f">setTable</span>(<span class="s">"colors"</span>, [<span class="s">"Red"</span>, <span class="s">"Green"</span>, <span class="s">"Blue"</span>])
+oLua.<span class="f">doString</span>(<span class="s">'table.insert(colors, "Yellow")'</span>)
+? oLua.<span class="f">getTable</span>(<span class="s">"colors"</span>)
+
+oLua.<span class="f">close</span>()</code></pre></div>
+<h2 id="quick-functions">Quick functions<a class="anchor" href="#quick-functions">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"lualib.ring"</span>
+
+luaRun(<span class="s">'print("Hello from Lua!")'</span>)
+luaRunFile(<span class="s">"script.lua"</span>)
+? luaEval(<span class="s">'for i = 1, 3 do print(i) end'</span>)</code></pre></div>
+<h2 id="building-the-extension">Building the Extension<a class="anchor" href="#building-the-extension">#</a></h2>
+<p>The package includes <code>ring_lua.dll</code> for Windows. To build the extension (on Linux and macOS, or after changing <code>lua.cf</code>), go to <code>ring/extensions/ringlua</code> and run:</p>
+<div class="tablewrap"><table><thead><tr><th>Platform</th><th>Commands</th></tr></thead><tbody><tr><td>Windows (32-bit)</td><td><code>gencode.bat</code> then <code>buildvc.bat</code></td></tr><tr><td>Windows (64-bit)</td><td><code>gencode.bat</code> then <code>buildvc_x64.bat</code></td></tr><tr><td>Linux</td><td><code>./gencode.sh</code> then <code>./buildgcc.sh</code></td></tr><tr><td>macOS</td><td><code>./gencode.sh</code> then <code>./buildclang.sh</code></td></tr></tbody></table></div>
+<p>The Windows build writes <code>ring/bin/ring_lua.dll</code>; the Linux and macOS builds write <code>libring_lua.so</code> and <code>libring_lua.dylib</code> to <code>ring/lib</code>.</p>
+<p>To distribute a program using <code>ring2exe</code>, add the <code>-lua</code> option to copy the extension library.</p>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">RingLua - Lua 5.5 for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
